@@ -8,6 +8,18 @@ from docassemble.base.util import Address, LatitudeLongitude
 from ..macourts import MACourtList
 
 
+class TestProbateCourtNames(unittest.TestCase):
+    def test_middlesex_north_probate_towns(self):
+        courts = MACourtList()
+        for city in ("North Reading", "Pepperell", "Tyngsboro", "Tyngsborough"):
+            with self.subTest(city=city):
+                address = Address(city=city, county="Middlesex County", state="MA")
+                self.assertEqual(
+                    courts.matching_probate_and_family_court_name(address),
+                    {"Middlesex Probate and Family Court - North"},
+                )
+
+
 class TestCourtFinder(unittest.TestCase):
     def setUp(self):
         data_path = data_path = (
